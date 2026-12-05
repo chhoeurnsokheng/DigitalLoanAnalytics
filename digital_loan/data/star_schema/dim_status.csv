@@ -1,0 +1,6 @@
+status_key,loan_status,is_default
+1,Charged Off,1
+2,Current,0
+3,Default,1
+4,Fully Paid,0
+5,Late (16-30 days),0

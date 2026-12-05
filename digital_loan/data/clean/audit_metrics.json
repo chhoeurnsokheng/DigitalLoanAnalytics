@@ -1,0 +1,18 @@
+{
+  "rows_before": 2030,
+  "purpose_variants_before": 25,
+  "purpose_variants_after": 7,
+  "non_iso_dates_before": 267,
+  "duplicates_removed": 30,
+  "invalid_amount_removed": 0,
+  "invalid_dti_removed": 0,
+  "out_of_window_removed": 0,
+  "income_outliers_flagged": 101,
+  "loan_gt_10x_income": 0,
+  "missing_income_before": 90,
+  "missing_emp_before": 112,
+  "rows_after": 1967,
+  "nulls_after": 0,
+  "dupes_after": 0,
+  "default_rate_after": 0.1017
+}
