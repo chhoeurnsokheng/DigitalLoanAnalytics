@@ -1,9 +1,4 @@
--- =====================================================================================
--- 01_ddl_3nf.sql  |  Digital Loan Capstone  |  PostgreSQL syntax (also runs on DuckDB)
--- Normalized 3NF schema loaded from the CLEANED file data/clean/loans_clean.csv
--- Cambodia-based data: amounts in USD, provinces instead of states.
--- Assumption: the dataset has no borrower id, so each loan = one borrower (borrower_id = loan_id).
--- =====================================================================================
+
 
 -- ---------- 0. Staging (flat copy of the cleaned CSV) ----------
 DROP TABLE IF EXISTS stg_loans CASCADE;

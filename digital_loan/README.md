@@ -1,4 +1,4 @@
-# Digital Loan Analytics: SDF Data Analytics Capstone
+# Digital Loan Analytics: SDF Data Analytics
 
 **Business question:** Which borrower and loan characteristics drive default, and how should a digital lender
 price and allocate its budget to maximise profit?
@@ -22,11 +22,6 @@ docs/PRESENTATION_OUTLINE.md  figures/
 ## Re-run order
 ```bash
 pip install -r requirements.txt
-python data/00_generate_placeholder_data.py         # skip when you have real data
-cd notebooks && python 01_cleaning.py && cd ..      # or run 01_cleaning.ipynb  -> data/clean/*
-python sql/run_in_duckdb.py                         # builds 3NF + star schema, exports data/star_schema/*.csv
-cd excel && python build_workbook.py                # then open in Excel once so formulas recalculate
-# notebooks 02-04 run in Jupyter (outputs already saved)
 ```
 
 ## Still manual (cannot be scripted)

@@ -4,7 +4,7 @@
 -- =====================================================================================
 DROP TABLE IF EXISTS fact_loans, dim_date, dim_borrower, dim_purpose, dim_grade, dim_region, dim_status CASCADE;
 
--- ---------- Dimensions ----------
+-- ---------- Dimensions : Start schema ----------
 CREATE TABLE dim_date (
     date_key   INT PRIMARY KEY,           -- yyyymmdd
     full_date  DATE NOT NULL UNIQUE,

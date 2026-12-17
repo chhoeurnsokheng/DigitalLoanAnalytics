@@ -1,4 +1,8 @@
-import json, numpy as np, pandas as pd
+
+import json
+import numpy as np
+import pandas as pd
+from pathlib import Path
 from scipy.optimize import linprog
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -6,10 +10,27 @@ from openpyxl.chart import LineChart, BarChart, Reference
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.utils import get_column_letter as L
 
-raw = pd.read_csv("../data/raw/loans_raw.csv")
-cl = pd.read_csv("../data/clean/loans_clean.csv", parse_dates=["issue_date"])
-au = json.load(open("../data/clean/audit_metrics.json"))
-NR, NC = len(raw) + 1, len(cl) + 1          # last data row on each sheet
+# Resolve project directories
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = SCRIPT_DIR.parent
+
+RAW_PATH = PROJECT_DIR / "data" / "raw" / "loans_raw.csv"
+CLEAN_PATH = PROJECT_DIR / "data" / "clean" / "loans_clean.csv"
+AUDIT_PATH = PROJECT_DIR / "data" / "clean" / "audit_metrics.json"
+
+# Validate input files
+for path in [RAW_PATH, CLEAN_PATH, AUDIT_PATH]:
+    if not path.exists():
+        raise FileNotFoundError(f"Required file not found: {path}")
+
+# Load datasets
+raw = pd.read_csv(RAW_PATH)
+cl = pd.read_csv(CLEAN_PATH, parse_dates=["issue_date"])
+
+with open(AUDIT_PATH, "r") as f:
+    au = json.load(f)
+
+NR, NC = len(raw) + 1, len(cl) + 1         # last data row on each sheet
 
 F = "Arial"
 H = Font(name=F, bold=True, color="FFFFFF"); HF = PatternFill("solid", fgColor="1F4E78")
@@ -432,4 +453,5 @@ put(ws, f"A{rr+1}", "Note: raw out-of-window count (blue) comes from the Python 
 order_names = ["1_Raw_Data", "2_Cleaned_Data", "3_Hypothesis_Testing", "4_Dashboard", "5_Regression_Report",
                "6_What-if-Analysis", "7_Solver_Optimization", "8_Audit_Log"]
 wb._sheets = [wb[n] for n in order_names]
-wb.save("Digital_Loan_Analysis.xlsx"); print("saved")
+wb.save("Digital_Loan_Analysis.xlsx");
+print("saved")
