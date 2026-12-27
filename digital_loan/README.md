@@ -4,24 +4,13 @@
 price and allocate its budget to maximise profit?
 
 > **IMPORTANT: the data in this repo is a PLACEHOLDER (synthetic, Cambodia-based, USD).** `data/00_generate_placeholder_data.py` creates a messy
-> sample so every pipeline runs end to end. The brief requires authentic data: replace
-> `data/raw/loans_raw.csv` with your real extract (same column names, or edit the scripts), then re-run steps 1-5.
+
 
 ## Structure
 ```
 data/raw/loans_raw.csv             raw (untouched)          data/clean/loans_clean.csv  cleaned
 data/clean/audit_metrics.json      cleaning counts          data/star_schema/*.csv      Power BI import files
-sql/01_ddl_3nf.sql  02_star_schema.sql  03_window_functions.sql   run_in_duckdb.py (no Postgres needed)
-notebooks/01_cleaning  02_eda  03_hypothesis_tests  04_ml_models (.ipynb, executed)
-excel/Digital_Loan_Analysis.xlsx   tabs 1..8 (raw, cleaned, hypothesis, dashboard, regression, what-if, solver, audit log)
-excel/build_workbook.py            regenerates the workbook from the CSVs
-powerbi/DAX_Measures.md  POWERBI_BUILD_GUIDE.md   (the .pbix itself is built in Power BI Desktop)
-docs/PRESENTATION_OUTLINE.md  figures/
-```
 
-## Re-run order
-```bash
-pip install -r requirements.txt
 ```
 
 ## Still manual (cannot be scripted)

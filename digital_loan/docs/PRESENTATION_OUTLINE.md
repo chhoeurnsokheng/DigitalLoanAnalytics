@@ -9,5 +9,5 @@
 8. **SQL**: star schema diagram, one window-function insight (MoM/YoY).
 9. **Power BI**: live demo of 3 pages, RLS "View as", scheduled refresh status.
 10. **ML**: logistic vs tree, ROC-AUC/recall, feature importance confirming earlier findings.
-11. **Recommendations**: pricing by grade, limits by purpose/DTI, early-warning default rate, budget split.
-12. **Limitations and next steps**: proxy data, class imbalance, add repayment/behavioural data.
+11. ** Recommendations**: pricing by grade, limits by purpose/DTI, early-warning default rate, budget split.
+12. ** Limitations and next steps**: proxy data, class imbalance, add repayment/behavioural data.

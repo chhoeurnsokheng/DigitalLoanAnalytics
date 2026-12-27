@@ -1,5 +1,5 @@
 
-
+----- This SQl load base on Macbook Computer that'why has \.  -----
 -- ---------- 0. Staging (flat copy of the cleaned CSV) ----------
 DROP TABLE IF EXISTS stg_loans CASCADE;
 CREATE TABLE stg_loans (
